@@ -1,0 +1,72 @@
+[
+  {
+    "topic": "science",
+    "title": "Deep Space Observatory Captures Ancient Galaxy Cluster",
+    "summary": "Astronomers using the orbital telescope have unveiled high-resolution images of a distant galaxy cluster formed shortly after the beginning of the universe, offering fresh insights into cosmic evolution.",
+    "source": "Sample Science Wire",
+    "link": "https://example.com/sample-science-1"
+  },
+  {
+    "topic": "tech",
+    "title": "Quantum Processor Achieves New Milestone in Error Correction",
+    "summary": "Researchers demonstrate a fault-tolerant quantum computing architecture that successfully runs complex cryptographic calculations with unprecedented stability.",
+    "source": "Sample Tech Gazette",
+    "link": "https://example.com/sample-tech-1"
+  },
+  {
+    "topic": "sport",
+    "title": "Underdog Marathon Runner Sets Course Record in International Final",
+    "summary": "In an exhilarating finish under challenging weather conditions, the runner shattered the previous world-stage record by over forty seconds.",
+    "source": "Sample Sports Chronicle",
+    "link": "https://example.com/sample-sport-1"
+  },
+  {
+    "topic": "world",
+    "title": "Global Renewable Energy Capacity Surpasses Milestone Target",
+    "summary": "International energy reports confirm that global investments in solar and wind infrastructure have exceeded projections two years ahead of schedule.",
+    "source": "Sample World Dispatch",
+    "link": "https://example.com/sample-world-1"
+  },
+  {
+    "topic": "culture",
+    "title": "Historic Metropolitan Museum Opens Immersive Digital Exhibit",
+    "summary": "A groundbreaking exhibition blending classical artifacts with interactive augmented reality offers visitors a new perspective on ancient civilizations.",
+    "source": "Sample Cultural Review",
+    "link": "https://example.com/sample-culture-1"
+  },
+  {
+    "topic": "science",
+    "title": "Artificial Photosynthesis Breakthrough Promises Clean Fuel",
+    "summary": "Scientists develop a novel catalyst that converts sunlight and water directly into hydrogen fuel with double the efficiency of previous models.",
+    "source": "Sample Science Wire",
+    "link": "https://example.com/sample-science-2"
+  },
+  {
+    "topic": "tech",
+    "title": "Room-Temperature Superconductor Claims Verified by Independent Labs",
+    "summary": "Multiple research institutions successfully replicate the synthesis of a new material exhibiting zero electrical resistance at ambient room temperature.",
+    "source": "Sample Tech Gazette",
+    "link": "https://example.com/sample-tech-2"
+  },
+  {
+    "topic": "sport",
+    "title": "Historic Basketball Comeback Stuns Championship Viewers",
+    "summary": "Trailing by twenty points entering the final quarter, the underdog team executed an unprecedented defensive turnaround to claim the trophy.",
+    "source": "Sample Sports Chronicle",
+    "link": "https://example.com/sample-sport-2"
+  },
+  {
+    "topic": "world",
+    "title": "Historic Global Ocean Treaty Ratified to Protect Marine Life",
+    "summary": "Delegates from over 100 nations finalize a legally binding pact to establish vast marine sanctuaries across international waters.",
+    "source": "Sample World Dispatch",
+    "link": "https://example.com/sample-world-2"
+  },
+  {
+    "topic": "culture",
+    "title": "Newly Discovered Ancient Manuscript Sheds Light on Classical Theater",
+    "summary": "Archaeologists unearth a remarkably well-preserved papyrus scroll containing lost dramatic works from antiquity in a Mediterranean excavation site.",
+    "source": "Sample Cultural Review",
+    "link": "https://example.com/sample-culture-2"
+  }
+]

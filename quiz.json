@@ -1,0 +1,32 @@
+[
+  {
+    "id": 1,
+    "headline": "Space Agency Confirms Discovery of Water Ice on Mars Equator",
+    "is_real": true,
+    "explanation": "Real: Orbital radar data confirmed extensive buried water ice deposits near the Martian equator."
+  },
+  {
+    "id": 2,
+    "headline": "Global Internet to Shut Down for 72 Hours for Routine Quantum Upgrade",
+    "is_real": false,
+    "explanation": "False: This is a widely circulated hoax. The global internet is decentralized and cannot be shut down by a single entity."
+  },
+  {
+    "id": 3,
+    "headline": "Renewable Energy Sources Generated Over 50% of National Power Grid Output Last Month",
+    "is_real": true,
+    "explanation": "Real: Official energy transition reports verify that wind and solar generation recently crossed the 50% threshold."
+  },
+  {
+    "id": 4,
+    "headline": "Ancient Roman Coin Found Inside Operating Smartphone Battery",
+    "is_real": false,
+    "explanation": "False: Physically impossible and factually fabricated viral internet humor."
+  },
+  {
+    "id": 5,
+    "headline": "Researchers Develop Biodegradable Plastics from Marine Algae",
+    "is_real": true,
+    "explanation": "Real: Published materials science studies confirm successful commercial prototyping of algae-based bioplastics."
+  }
+]

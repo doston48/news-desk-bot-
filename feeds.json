@@ -1,0 +1,22 @@
+{
+  "science": [
+    "https://rss.sciencedaily.com/top_news/science.xml",
+    "https://www.nasa.gov/rss/dyn/breaking_news.rss"
+  ],
+  "tech": [
+    "https://feeds.feedburner.com/TechCrunch/",
+    "https://www.theverge.com/rss/index.xml"
+  ],
+  "sport": [
+    "https://www.espn.com/espn/rss/news",
+    "https://feeds.bbci.co.uk/sport/rss.xml"
+  ],
+  "world": [
+    "https://feeds.bbci.co.uk/news/world/rss.xml",
+    "https://rss.cnn.com/rss/edition_world.rss"
+  ],
+  "culture": [
+    "https://www.theguardian.com/culture/rss",
+    "https://rss.nytimes.com/services/xml/rss/nyt/Arts.xml"
+  ]
+}
