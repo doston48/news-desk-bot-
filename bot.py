@@ -65,6 +65,7 @@ async def cmd_start(message: Message):
     chat_id = message.chat.id
     user = await storage.get_user(chat_id)
     user_name = html.escape(message.from_user.first_name or "Reader")
+    turn = new_turn(chat_id)
     
     text = (
         f"<b>Welcome to News Desk, {user_name}!</b> 📰\n\n"
@@ -77,7 +78,7 @@ async def cmd_start(message: Message):
         "• /stop - Turn daily news off\n\n"
         "Choose your favorite topics below (tap to toggle ticks):"
     )
-    await send_topics_menu_msg(message, user["topics"], text=text, edit=False)
+    await send_topics_menu_msg(message, user["topics"], turn, text=text, edit=False)
 
 @dp.message(Command("news"))
 async def cmd_news(message: Message):
@@ -132,7 +133,8 @@ async def cmd_quiz(message: Message):
 async def cmd_time(message: Message):
     chat_id = message.chat.id
     user = await storage.get_user(chat_id)
-    await send_time_menu_msg(message, user["time"], edit=False)
+    turn = new_turn(chat_id)
+    await send_time_menu_msg(message, user["time"], turn, edit=False)
 
 @dp.message(Command("stop"))
 async def cmd_stop(message: Message):
@@ -140,12 +142,12 @@ async def cmd_stop(message: Message):
     await storage.set_user_active(chat_id, 0)
     await message.answer("🛑 Daily news digests have been turned off. You can re-enable them anytime with /start or /news.")
 
-async def send_topics_menu_msg(target: Message | CallbackQuery, current_topics: list, text: str, edit: bool = True):
+async def send_topics_menu_msg(target: Message | CallbackQuery, current_topics: list, turn: int, text: str, edit: bool = True):
     kb_rows = []
     for t in TOPICS:
         is_selected = t in current_topics
         icon = "✅" if is_selected else "❌"
-        kb_rows.append([InlineKeyboardButton(text=f"{icon} {t.capitalize()}", callback_data=f"topic_tog:{t}")])
+        kb_rows.append([InlineKeyboardButton(text=f"{icon} {t.capitalize()}", callback_data=f"topic_tog:{turn}:{t}")])
     
     kb_rows.append([
         InlineKeyboardButton(text="📰 Read News", callback_data="menu_news"),
@@ -159,8 +161,7 @@ async def send_topics_menu_msg(target: Message | CallbackQuery, current_topics: 
     elif isinstance(target, Message):
         await target.answer(text, parse_mode="HTML", reply_markup=kb)
 
-async def send_time_menu_msg(target: Message | CallbackQuery, current_time: str, edit: bool = True):
-    turn = new_turn(target.chat.id if isinstance(target, Message) else target.message.chat.id)
+async def send_time_menu_msg(target: Message | CallbackQuery, current_time: str, turn: int, edit: bool = True):
     text = (
         f"⏰ Current daily delivery time: <b>{current_time}</b> (Asia/Tashkent).\n\n"
         "Choose a preset time below or type your own in 24-hour format (e.g., <code>18:30</code>):"
@@ -171,7 +172,7 @@ async def send_time_menu_msg(target: Message | CallbackQuery, current_time: str,
             InlineKeyboardButton(text="08:00", callback_data=f"set_time:{turn}:08:00"),
             InlineKeyboardButton(text="19:00", callback_data=f"set_time:{turn}:19:00")
         ],
-        [InlineKeyboardButton(text="⚙️ Back to Topics", callback_data="menu_topics")]
+        [InlineKeyboardButton(text="⚙️ Back to Topics", callback_data=f"menu_topics:{turn}")]
     ])
 
     if edit and isinstance(target, CallbackQuery):
@@ -284,9 +285,10 @@ async def show_quiz_question(target: Message | CallbackQuery, chat_id: int, q_id
 
     if q_idx >= len(questions):
         text = "🎉 <b>Quiz Completed!</b>\nThank you for testing your fact-checking skills with News Desk."
+        turn_new = new_turn(chat_id)
         kb = InlineKeyboardMarkup(inline_keyboard=[
             [InlineKeyboardButton(text="📰 Read News", callback_data="menu_news"),
-             InlineKeyboardButton(text="⚙️ Topics", callback_data="menu_topics")]
+             InlineKeyboardButton(text="⚙️ Topics", callback_data=f"menu_topics:{turn_new}")]
         ])
         if edit and isinstance(target, CallbackQuery):
             await target.message.edit_text(text, parse_mode="HTML", reply_markup=kb)
@@ -356,13 +358,8 @@ async def handle_callbacks(callback: CallbackQuery):
     elif data == "menu_time_menu":
         await callback.answer()
         user = await storage.get_user(chat_id)
-        await send_time_menu_msg(callback, user["time"], edit=True)
-        return
-    elif data == "menu_topics":
-        await callback.answer()
-        user = await storage.get_user(chat_id)
-        text = "<b>Customize Topics</b> ⚙️\nTap topics to toggle ticks:"
-        await send_topics_menu_msg(callback, user["topics"], text=text, edit=True)
+        turn = new_turn(chat_id)
+        await send_time_menu_msg(callback, user["time"], turn, edit=True)
         return
 
     parts = data.split(":")
@@ -391,11 +388,22 @@ async def handle_callbacks(callback: CallbackQuery):
         else:
             current.append(topic_name)
         await storage.update_user_topics(chat_id, current)
+        turn = int(turn_str) # keep current turn or refresh
         text = "<b>Customize Topics</b> ⚙️\nTap topics to toggle ticks:"
-        await send_topics_menu_msg(callback, current, text=text, edit=True)
+        await send_topics_menu_msg(callback, current, turn, text=text, edit=True)
+
+    elif action == "menu_topics":
+        user = await storage.get_user(chat_id)
+        turn = int(turn_str)
+        text = "<b>Customize Topics</b> ⚙️\nTap topics to toggle ticks:"
+        await send_topics_menu_msg(callback, user["topics"], turn, text=text, edit=True)
 
     elif action == "set_time":
-        new_t = parts[2]
+        # set_time:{turn}:07:00 -> parts = ["set_time", turn, "07", "00"]
+        if len(parts) >= 4:
+            new_t = f"{parts[2]}:{parts[3]}"
+        else:
+            new_t = parts[2]
         normalized = validate_time(new_t)
         if normalized:
             await storage.update_user_time(chat_id, normalized)
