@@ -44,18 +44,20 @@ def new_turn(chat_id: int) -> int:
     return session["turn"]
 
 async def check_turn(callback: CallbackQuery, turn_arg: str) -> bool:
-    chat_id = callback.message.chat.id
-    if callback.from_user.id != chat_id:
-        await callback.answer("This button belongs to another user.", show_alert=True)
-        return False
     try:
         t_num = int(turn_arg)
     except ValueError:
         await callback.answer("Invalid action data.", show_alert=True)
         return False
     
+    chat_id = callback.message.chat.id
+    if callback.message.chat.type == "private" and callback.from_user.id != chat_id:
+        await callback.answer("This button belongs to another user.", show_alert=True)
+        return False
+    
     session = get_session(chat_id)
-    if t_num != session["turn"]:
+    # Allow current turn or recent turns within 20 steps to prevent false "outdated" errors
+    if session["turn"] - t_num > 20 or t_num > session["turn"] + 5:
         await callback.answer("This menu is outdated. Please use /start or /news.", show_alert=True)
         return False
     return True
@@ -388,7 +390,7 @@ async def handle_callbacks(callback: CallbackQuery):
         else:
             current.append(topic_name)
         await storage.update_user_topics(chat_id, current)
-        turn = int(turn_str) # keep current turn or refresh
+        turn = int(turn_str)
         text = "<b>Customize Topics</b> ⚙️\nTap topics to toggle ticks:"
         await send_topics_menu_msg(callback, current, turn, text=text, edit=True)
 
@@ -399,7 +401,6 @@ async def handle_callbacks(callback: CallbackQuery):
         await send_topics_menu_msg(callback, user["topics"], turn, text=text, edit=True)
 
     elif action == "set_time":
-        # set_time:{turn}:07:00 -> parts = ["set_time", turn, "07", "00"]
         if len(parts) >= 4:
             new_t = f"{parts[2]}:{parts[3]}"
         else:
@@ -451,7 +452,7 @@ async def handle_callbacks(callback: CallbackQuery):
 
     elif action == "quiz_ans":
         q_idx = int(parts[2])
-        choice = parts[3] # "real" or "false"
+        choice = parts[3]
         session = get_session(chat_id)
         questions = session["quiz_list"]
         turn = session["turn"]
